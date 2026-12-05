@@ -58,6 +58,23 @@ export const pageSeo: Record<string, PageSeo> = {
       'Talk to PRYONX about your AI project. Reach us by email or phone and share your business problem - we will design the AI solution around it.',
     path: '/contact',
   },
+  '/pricing': {
+    title: 'Pricing | One-Time Purchase, No Subscription - PRYONX',
+    description:
+      'PRYONX products are licensed once and run on your own machines — no subscription, no cloud bill. See pricing for AI Call Agent, YouDoc, Zero Cloud, and Meeting Analyzer.',
+    path: '/pricing',
+  },
+  '/security': {
+    title: 'Security | Your Data Stays on Your Machine - PRYONX',
+    description:
+      'How PRYONX products handle your data: offline and on-premises operation, local processing, and no external API calls for core features.',
+    path: '/security',
+  },
+  '/terms': {
+    title: 'Terms of Service | PRYONX',
+    description: 'Terms governing PRYONX product licenses and service engagements.',
+    path: '/terms',
+  },
   '/privacy-policy': {
     title: 'Privacy Policy | PRYONX',
     description:

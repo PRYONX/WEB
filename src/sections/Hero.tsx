@@ -2,14 +2,10 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { siteData } from '../data/site-data';
 import { Button } from '../components/ui/Button';
-import { ParticleBackground } from '../components/ui/ParticleBackground';
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden pt-28 pb-20 px-4">
-      <ParticleBackground particleCount={45} interactive={false} />
-      <div className="absolute inset-0 bg-gradient-to-b from-pryonx-dark-bg/60 via-transparent to-pryonx-dark-bg pointer-events-none" />
-
+    <section className="relative min-h-[85vh] flex items-center overflow-hidden pt-28 pb-16 px-4">
       <div className="container-custom relative z-10">
         <div className="max-w-3xl">
           <motion.p

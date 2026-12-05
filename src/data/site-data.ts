@@ -7,6 +7,8 @@ export const siteData = {
     { name: 'Home', href: '/' },
     { name: 'Services', href: '/services' },
     { name: 'Products', href: '/products' },
+    { name: 'Pricing', href: '/pricing' },
+    { name: 'Security', href: '/security' },
     { name: 'Solutions', href: '/solutions' },
     { name: 'How We Work', href: '/how-we-work' },
     { name: 'About', href: '/about' },
@@ -119,7 +121,7 @@ export const siteData = {
       id: 'ai-voice',
       title: 'AI Voice Agents',
       icon: 'Phone',
-      accent: 'pryonx-red',
+      accent: 'pryonx-cyan',
       description: 'Intelligent voice agents that can communicate naturally with customers and handle business conversations.',
       body: 'Voice agents that answer calls, respond to questions, qualify leads, book appointments, and route conversations that need a human — available whenever your customers call.',
       solves: [
@@ -169,7 +171,7 @@ export const siteData = {
       id: 'ai-consulting',
       title: 'AI Consulting & Education',
       icon: 'Lightbulb',
-      accent: 'pryonx-teal',
+      accent: 'pryonx-cyan',
       description: 'Get expert guidance on AI implementation, learn how to use AI effectively, and optimize your existing AI solutions.',
       body: 'Share your business problem and we will help you figure out where AI actually helps — including how to use the AI tools you already have, better.',
       solves: [
@@ -225,7 +227,7 @@ export const siteData = {
       ],
       badge: 'On-Premises',
       icon: 'Phone',
-      color: 'pryonx-red',
+      color: 'pryonx-cyan',
     },
     {
       id: 'youdoc',
@@ -259,7 +261,7 @@ export const siteData = {
       ],
       badge: '3 Versions Available',
       icon: 'Search',
-      color: 'pryonx-teal',
+      color: 'pryonx-cyan',
     },
     {
       id: 'meeting-analyzer',
@@ -276,7 +278,7 @@ export const siteData = {
       ],
       badge: 'Android App',
       icon: 'Mic',
-      color: 'pryonx-blue',
+      color: 'pryonx-cyan',
     },
   ],
   
@@ -389,7 +391,13 @@ export const siteData = {
         { name: 'Team', href: '/team' },
         { name: 'How We Work', href: '/how-we-work' },
         { name: 'Solutions', href: '/solutions' },
+        { name: 'Pricing', href: '/pricing' },
+        { name: 'Security', href: '/security' },
         { name: 'Contact Us', href: '/contact' },
+      ],
+      legal: [
+        { name: 'Privacy Policy', href: '/privacy-policy' },
+        { name: 'Terms of Service', href: '/terms' },
       ],
     },
   },
