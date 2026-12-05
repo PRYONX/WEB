@@ -1,10 +1,25 @@
 import React from 'react'
-import ReactDOM from 'react-dom/client'
+import { hydrateRoot } from 'react-dom/client'
 import App from './AppShell.tsx'
 import './styles/index.css'
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-)
+const container = document.getElementById('root')!
+
+// Prerendered HTML exists in production builds; hydrate it for instant paint.
+// In dev (no prerendered markup) fall back to a fresh client render.
+if (container.hasChildNodes()) {
+  hydrateRoot(
+    container,
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>,
+  )
+} else {
+  import('react-dom/client').then(({ createRoot }) => {
+    createRoot(container).render(
+      <React.StrictMode>
+        <App />
+      </React.StrictMode>,
+    )
+  })
+}

@@ -19,8 +19,8 @@ Everything below is marked `[NEEDS REAL DATA]` in the code. Nothing was invented
 - [ ] Business registration details (GSTIN etc.) if shown anywhere
 
 ## Market/domain
-- [ ] Decision: keep `pryonx.in` or move to `pryonx.com` (target buyers are US/EU/AU/Gulf)
-- [ ] Whether you want `en` or `en-US` as the primary locale going forward
+- [x] Domain decision: **pryonx.in** (confirmed 2026-12-05) — canonicals, sitemap, and OG URLs already match
+- [ ] Whether you want `en` or `en-US` as the primary locale going forward (site currently uses `en_US` for og:locale)
 - [ ] hreflang strategy if you add regional pages later
 
 ## Assets
