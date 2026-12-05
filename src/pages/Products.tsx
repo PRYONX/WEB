@@ -1,22 +1,22 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Phone, FileText, Search, Mic, CheckCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, Phone, FileText, Search, Mic, CheckCircle, Sparkles, LucideIcon } from 'lucide-react';
 import { siteData } from '../data/site-data';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { ParticleBackground } from '../components/ui/ParticleBackground';
 
-const iconMap: Record<string, any> = {
+const iconMap: Record<string, LucideIcon> = {
   Phone,
   FileText,
   Search,
   Mic,
 };
 
-const colorMap: Record<string, string> = {
-  'pryonx-red': 'bg-pryonx-red',
-  'pryonx-cyan': 'bg-pryonx-cyan',
-  'pryonx-teal': 'bg-pryonx-teal',
-  'pryonx-blue': 'bg-pryonx-blue',
+const colorMap: Record<string, { bg: string; text: string }> = {
+  'pryonx-red': { bg: 'bg-pryonx-red', text: 'text-pryonx-red' },
+  'pryonx-cyan': { bg: 'bg-pryonx-cyan', text: 'text-pryonx-cyan' },
+  'pryonx-teal': { bg: 'bg-pryonx-teal', text: 'text-pryonx-teal' },
+  'pryonx-blue': { bg: 'bg-pryonx-blue', text: 'text-pryonx-blue' },
 };
 
 export function Products() {
@@ -62,7 +62,7 @@ export function Products() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
             {siteData.products.map((product, index) => {
               const Icon = iconMap[product.icon] || Phone;
-              const colorClass = colorMap[product.color] || 'bg-pryonx-cyan';
+              const colors = colorMap[product.color] || colorMap['pryonx-cyan'];
               
               return (
                 <motion.div
@@ -75,14 +75,14 @@ export function Products() {
                   <Card featured={product.badge === 'Most Secure'} className="h-full" enable3D={false}>
                     {/* Badge */}
                     <div className="mb-4">
-                      <span className={`inline-block px-3 py-1 ${colorClass} text-white text-xs font-semibold rounded-full mb-4`}>
+                      <span className={`inline-block px-3 py-1 ${colors.bg} text-white text-xs font-semibold rounded-full mb-4`}>
                         {product.badge}
                       </span>
                     </div>
                     
                     {/* Icon and Title */}
                     <div className="flex items-center mb-4">
-                      <div className={`w-12 h-12 ${colorClass} rounded-xl flex items-center justify-center mr-4`}>
+                      <div className={`w-12 h-12 ${colors.bg} rounded-xl flex items-center justify-center mr-4`}>
                         <Icon className="w-6 h-6 text-white" />
                       </div>
                       <div>
@@ -98,7 +98,7 @@ export function Products() {
                     <div className="space-y-2 mb-6">
                       {product.features.slice(0, 4).map((feature) => (
                         <div key={feature} className="flex items-start">
-                          <CheckCircle className={`w-4 h-4 ${colorClass.replace('bg-', 'text-')} mr-2 mt-0.5 flex-shrink-0`} />
+                          <CheckCircle className={`w-4 h-4 ${colors.text} mr-2 mt-0.5 flex-shrink-0`} />
                           <span className="text-gray-300 text-sm">{feature}</span>
                         </div>
                       ))}

@@ -22,6 +22,12 @@ export const pageSeo: Record<string, PageSeo> = {
       'Explore PRYONX services: AI automation, custom AI solutions, AI product development, and AI voice agents built around your business requirements.',
     path: '/services',
   },
+  '/products': {
+    title: 'PRYONX Products | AI Call Agent, YouDoc, Zero Cloud & Meeting Analyzer',
+    description:
+      'Explore PRYONX products: on-premises AI Call Agent, offline YouDoc document converter, Zero Cloud document extractor, and Meeting Analyzer Android app.',
+    path: '/products',
+  },
   '/solutions': {
     title: 'AI Solutions | Customer Support, Document Processing, Chatbots & More - PRYONX',
     description:
