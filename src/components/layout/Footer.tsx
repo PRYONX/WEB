@@ -20,7 +20,7 @@ export function Footer() {
             <p className="text-gray-400 text-sm leading-relaxed">
               {siteData.description}
             </p>
-            <p className="text-gray-400 text-sm">
+            <p className="text-gray-400 text-sm m-0">
               Founded &amp; led by{' '}
               <span className="text-white font-medium">{siteData.founder.name}</span>,{' '}
               {siteData.founder.role}

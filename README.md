@@ -46,3 +46,10 @@ Configured for Vercel via `vercel.json` (framework: vite, SPA rewrites).
 ---
 
 © PRYONX. All rights reserved.
+
+## 3D Experience (added 2026-12-05)
+- `src/three/` — procedural Three.js scenes (SecureCoreScene hero, StorySection scroll story, DataFlowScene security)
+- `src/components/three/` — SceneCanvas (lazy IntersectionObserver mount, visibility pause, DPR cap, fallbacks), HeroScene, DataFlowScene, LiteModeToggle
+- `src/components/ui/TiltCard.tsx` — CSS 3D tilt on product cards (pointer-only, respects reduced-motion)
+- Quality tiers auto-detect mobile/low-CPU/reduced-motion → lite; footer toggle forces lite mode (localStorage `pryonx-lite-mode`)
+- Three.js loads as a lazy chunk only when scenes approach viewport; all page content remains prerendered semantic HTML
