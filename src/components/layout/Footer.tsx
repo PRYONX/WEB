@@ -128,14 +128,16 @@ export function Footer() {
                   {siteData.contact.email}
                 </a>
               </li>
-              <li>
-                <a
-                  href={`tel:+91${siteData.contact.phones[0]}`}
-                  className="hover:text-pryonx-cyan transition-colors"
-                >
-                  +91 {siteData.contact.phones[0]}
-                </a>
-              </li>
+              {siteData.contact.phones.map((phone) => (
+                <li key={phone}>
+                  <a
+                    href={`tel:+91${phone}`}
+                    className="hover:text-pryonx-cyan transition-colors"
+                  >
+                    +91 {phone.slice(0, 5)} {phone.slice(5)}
+                  </a>
+                </li>
+              ))}
               <li>
                 <Link
                   to="/contact"

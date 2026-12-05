@@ -13,6 +13,7 @@ import { About } from './pages/About';
 import { Team } from './pages/Team';
 import { Contact } from './pages/Contact';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
+import { NotFound } from './pages/NotFound';
 
 // Lazy-loaded so the chat widget never blocks first paint (LCP protection)
 const PryonxBot = lazy(() => import('./components/chatbot/PryonxBot'));
@@ -50,11 +51,17 @@ function App() {
       <ScrollToTop />
       <SeoSync />
       {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-pryonx-cyan focus:text-pryonx-dark-bg focus:rounded-lg focus:font-medium"
+      >
+        Skip to content
+      </a>
       <div className={`min-h-screen flex flex-col transition-opacity duration-700 ${showSplash ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}>
         <Navigation />
 
 
-        <main className="flex-grow">
+        <main id="main-content" className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
@@ -65,6 +72,7 @@ function App() {
             <Route path="/team" element={<Team />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />

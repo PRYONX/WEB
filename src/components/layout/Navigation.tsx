@@ -25,6 +25,15 @@ export function Navigation() {
     setIsOpen(false);
   }, [location]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isOpen]);
+
   const navStyles = isScrolled
     ? 'bg-pryonx-dark-bg/95 backdrop-blur-lg shadow-xl shadow-black/40 border-b border-gray-800/80 py-3'
     : 'bg-pryonx-dark-bg/70 backdrop-blur-md py-4 md:py-5 border-b border-transparent';

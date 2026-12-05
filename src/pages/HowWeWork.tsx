@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Search, Target, DraftingCompass, Code2, Rocket, TrendingUp, CheckCircle, AlertTriangle, Sparkles } from 'lucide-react';
+import { ArrowRight, Search, Target, DraftingCompass, Code2, Rocket, TrendingUp, CheckCircle, AlertTriangle } from 'lucide-react';
 import { siteData } from '../data/site-data';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
-import { ParticleBackground } from '../components/ui/ParticleBackground';
+import { Reveal } from '../components/ui/Reveal';
 
 export function HowWeWork() {
   const detailedProcess = [
@@ -42,46 +42,26 @@ export function HowWeWork() {
   return (
     <div className="w-full overflow-x-hidden">
       {/* HERO */}
-      <section className="relative pt-36 pb-24 md:pt-44 md:pb-36 bg-pryonx-dark-bg overflow-hidden">
-        <ParticleBackground particleCount={45} interactive={true} />
-        
-        {/* Glow ambient background */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-pryonx-cyan/10 rounded-full blur-[140px] pointer-events-none" />
-
-        <div className="container-custom relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-pryonx-surface/80 border border-pryonx-cyan/40 backdrop-blur-md mb-6 text-xs font-mono text-pryonx-cyan"
-            >
-              <Sparkles size={14} className="text-pryonx-red" />
-              <span>PROVEN AGILE AI DELIVERY METHODOLOGY</span>
-            </motion.div>
-
-            <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-6 font-space-grotesk tracking-tight">
-              How We Work
-            </h1>
-            <p className="text-gray-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
-              A proven process for building intelligent solutions that deliver real business value.
+      <section className="relative pt-36 pb-20 md:pt-44 md:pb-24 bg-pryonx-dark-bg">
+        <div className="container-custom">
+          <Reveal className="max-w-3xl">
+            <p className="text-pryonx-cyan font-mono text-xs uppercase tracking-widest mb-4">
+              Process
             </p>
-            <Button href={siteData.googleFormUrl} size="lg">
-              Start Your Project
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Button>
-          </motion.div>
+            <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-5 font-space-grotesk tracking-tight">
+              How we work
+            </h1>
+            <p className="text-gray-300 text-lg md:text-xl max-w-2xl">
+              Six steps from first conversation to a system running in production.
+            </p>
+          </Reveal>
         </div>
       </section>
 
 
       {/* OUR PHILOSOPHY */}
-      <section className="py-24 md:py-36 bg-pryonx-surface">
-        <div className="container-custom max-w-9xl">
+      <section className="section-pad bg-pryonx-surface">
+        <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -92,7 +72,7 @@ export function HowWeWork() {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 text-center">
               Our Philosophy
             </h2>
-            <div className="bg-pryonx-dark-bg rounded-2xl p-8 border border-gray-800">
+            <div className="bg-pryonx-dark-bg rounded-2xl p-8 border border-white/10">
               <p className="text-gray-300 text-lg mb-6">
                 At PRYONX, we believe that technology should solve meaningful problems. We don't apply AI simply because it's trending—we evaluate whether AI is the right tool for your specific challenge.
               </p>
@@ -114,8 +94,8 @@ export function HowWeWork() {
       </section>
 
       {/* DETAILED PROCESS */}
-      <section className="py-24 md:py-36 bg-pryonx-dark-bg">
-        <div className="container-custom max-w-9xl">
+      <section className="section-pad bg-pryonx-dark-bg">
+        <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -168,8 +148,8 @@ export function HowWeWork() {
       </section>
 
       {/* WHAT MAKES US DIFFERENT */}
-      <section className="py-24 md:py-36 bg-pryonx-surface">
-        <div className="container-custom max-w-9xl">
+      <section className="section-pad bg-pryonx-surface">
+        <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -266,7 +246,7 @@ export function HowWeWork() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 md:py-36 bg-gradient-to-br from-pryonx-surface to-pryonx-dark-bg">
+      <section className="section-pad bg-gradient-to-br from-pryonx-surface to-pryonx-dark-bg">
         <div className="container-custom text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

@@ -14,7 +14,7 @@ export function RoiCalculator() {
   const weeklyHoursSaved = Math.round(teamSize * manualHours * 0.75);
   const monthlyHoursSaved = weeklyHoursSaved * 4;
   const annualHoursSaved = weeklyHoursSaved * 52;
-  const estimatedHourlyCost = 45; // $45/hr average wage
+  const estimatedHourlyCost = 600; // ₹600/hr blended knowledge-work estimate
   const annualSavings = Math.round(annualHoursSaved * estimatedHourlyCost);
   const answeredCallsPerMonth = dailyCalls * 30;
 
@@ -130,7 +130,7 @@ export function RoiCalculator() {
                 <span className="text-xs font-mono uppercase tracking-wider">Est. Annual Value</span>
               </div>
               <p className="text-2xl md:text-3xl font-extrabold text-white font-space-grotesk">
-                ${(annualSavings / 1000).toFixed(0)}k <span className="text-xs font-normal text-gray-400">/year</span>
+                ₹{(annualSavings / 100000).toFixed(1)}L <span className="text-xs font-normal text-gray-400">/year</span>
               </p>
             </motion.div>
           </div>
@@ -155,7 +155,7 @@ export function RoiCalculator() {
 
           <p className="text-[11px] text-gray-500 leading-relaxed">
             Estimates only — illustrative calculator based on generic assumptions (75% task
-            automation, $45/hr average wage). Your actual results will be assessed on your real
+            automation, ₹600/hr blended wage). Your actual results depend on your real
             workflows, not these numbers.
           </p>
         </div>

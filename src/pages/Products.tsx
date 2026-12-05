@@ -1,9 +1,8 @@
-import { motion } from 'framer-motion';
-import { ArrowRight, Phone, FileText, Search, Mic, CheckCircle, Sparkles, LucideIcon } from 'lucide-react';
+import { ArrowRight, Phone, FileText, Search, Mic, CheckCircle, LucideIcon } from 'lucide-react';
 import { siteData } from '../data/site-data';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
-import { ParticleBackground } from '../components/ui/ParticleBackground';
+import { Reveal } from '../components/ui/Reveal';
 
 const iconMap: Record<string, LucideIcon> = {
   Phone,
@@ -23,78 +22,47 @@ export function Products() {
   return (
     <div className="w-full overflow-x-hidden">
       {/* HERO */}
-      <section className="relative pt-40 pb-24 md:pt-48 md:pb-36 bg-pryonx-dark-bg overflow-hidden">
-        <ParticleBackground particleCount={45} interactive={true} />
-        
-        {/* Glow ambient background */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-pryonx-cyan/10 rounded-full blur-[140px] pointer-events-none" />
-
-        <div className="container-custom relative z-10 max-w-9xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="inline-flex items-center space-x-2 bg-pryonx-cyan/10 border border-pryonx-cyan/30 rounded-full px-4 py-2 mb-6"
-            >
-              <Sparkles className="w-4 h-4 text-pryonx-cyan" />
-              <span className="text-pryonx-cyan text-sm font-medium">Our Products</span>
-            </motion.div>
-            
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-6">
-              PRYONX Products
-            </h1>
-            <p className="text-gray-300 text-lg md:text-xl mb-8">
-              Powerful AI tools designed for security, privacy, and real business value.
+      <section className="relative pt-36 pb-20 md:pt-44 md:pb-24 bg-pryonx-dark-bg">
+        <div className="container-custom">
+          <Reveal className="max-w-3xl">
+            <p className="text-pryonx-cyan font-mono text-xs uppercase tracking-widest mb-4">
+              Products
             </p>
-          </motion.div>
+            <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-5 font-space-grotesk tracking-tight">
+              Software we build and sell ourselves.
+            </h1>
+            <p className="text-gray-300 text-lg md:text-xl max-w-2xl">
+              Four products focused on privacy, offline operation, and running on
+              your own infrastructure.
+            </p>
+          </Reveal>
         </div>
       </section>
 
       {/* PRODUCTS GRID */}
-      <section className="py-24 md:py-36 bg-pryonx-surface">
-        <div className="container-custom max-w-9xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+      <section id="products" className="section-pad bg-pryonx-surface scroll-mt-24">
+        <div className="container-custom">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {siteData.products.map((product, index) => {
               const Icon = iconMap[product.icon] || Phone;
               const colors = colorMap[product.color] || colorMap['pryonx-cyan'];
-              
+
               return (
-                <motion.div
-                  key={product.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                >
-                  <Card featured={product.badge === 'Most Secure'} className="h-full" enable3D={false}>
-                    {/* Badge */}
-                    <div className="mb-4">
-                      <span className={`inline-block px-3 py-1 ${colors.bg} text-white text-xs font-semibold rounded-full mb-4`}>
+                <Reveal key={product.id} delay={index * 0.06} className="h-full">
+                  <Card featured={product.id === 'ai-call-agent'} className="h-full" id={product.id}>
+                    <div className="flex items-start justify-between mb-4">
+                      <div className={`w-12 h-12 ${colors.bg} rounded-xl flex items-center justify-center`}>
+                        <Icon className="w-6 h-6 text-white" />
+                      </div>
+                      <span className={`inline-block px-3 py-1 ${colors.bg} text-white text-xs font-semibold rounded-full`}>
                         {product.badge}
                       </span>
                     </div>
-                    
-                    {/* Icon and Title */}
-                    <div className="flex items-center mb-4">
-                      <div className={`w-12 h-12 ${colors.bg} rounded-xl flex items-center justify-center mr-4`}>
-                        <Icon className="w-6 h-6 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="text-xl font-bold text-white">{product.name}</h3>
-                        <p className="text-pryonx-cyan text-sm">{product.tagline}</p>
-                      </div>
-                    </div>
-                    
-                    {/* Description */}
+
+                    <h3 className="text-xl font-bold text-white">{product.name}</h3>
+                    <p className="text-pryonx-cyan text-sm mb-3">{product.tagline}</p>
                     <p className="text-gray-400 mb-6">{product.description}</p>
-                    
-                    {/* Features */}
+
                     <div className="space-y-2 mb-6">
                       {product.features.slice(0, 4).map((feature) => (
                         <div key={feature} className="flex items-start">
@@ -103,14 +71,13 @@ export function Products() {
                         </div>
                       ))}
                     </div>
-                    
-                    {/* CTA */}
-                    <Button href={siteData.googleFormUrl} size="sm" className="w-full">
-                      Learn More
+
+                    <Button href="/contact" variant="outline" size="sm" className="w-full">
+                      Enquire about {product.name}
                       <ArrowRight className="ml-2 w-4 h-4" />
                     </Button>
                   </Card>
-                </motion.div>
+                </Reveal>
               );
             })}
           </div>
@@ -118,25 +85,21 @@ export function Products() {
       </section>
 
       {/* CTA SECTION */}
-      <section className="py-24 md:py-36 bg-gradient-to-br from-pryonx-surface to-pryonx-dark-bg">
-        <div className="container-custom text-center max-w-9xl">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
-              Ready to Try Our Products?
+      <section className="section-pad bg-pryonx-dark-bg border-t border-white/10">
+        <div className="container-custom text-center">
+          <Reveal className="max-w-2xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              Want one of these for your team?
             </h2>
-            <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto">
-              Contact us to learn more about our AI products and how they can help your business.
+            <p className="text-gray-300 text-lg mb-8">
+              Tell us which product fits your use case — or ask us to adapt one
+              to your requirements.
             </p>
             <Button href={siteData.googleFormUrl} size="lg">
               Get Started
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
     </div>

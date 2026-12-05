@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Target, Zap, Shield, Users, Lightbulb, Sparkles, Linkedin } from 'lucide-react';
+import { ArrowRight, Target, Zap, Shield, Users, Lightbulb, Linkedin } from 'lucide-react';
 import founderPhoto from '../assets/team/debadattaa-jena.jpg';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
-import { ParticleBackground } from '../components/ui/ParticleBackground';
+import { Reveal } from '../components/ui/Reveal';
 import { siteData } from '../data/site-data';
 
 export function About() {
@@ -39,46 +39,27 @@ export function About() {
   return (
     <div className="w-full overflow-x-hidden">
       {/* HERO */}
-      <section className="relative pt-36 pb-24 md:pt-44 md:pb-36 bg-pryonx-dark-bg overflow-hidden">
-        <ParticleBackground particleCount={45} interactive={true} />
-        
-        {/* Glow ambient background */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-pryonx-cyan/10 rounded-full blur-[140px] pointer-events-none" />
-
-        <div className="container-custom relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-pryonx-surface/80 border border-pryonx-cyan/40 backdrop-blur-md mb-6 text-xs font-mono text-pryonx-cyan"
-            >
-              <Sparkles size={14} className="text-pryonx-red" />
-              <span>THE PRYONX VISION & ETHOS</span>
-            </motion.div>
-
-            <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-6 font-space-grotesk tracking-tight">
-              Building Practical AI for Real Business Problems
-            </h1>
-            <p className="text-gray-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
-              We believe technology should solve meaningful problems. Our approach is grounded in practicality, not hype.
+      <section className="relative pt-36 pb-20 md:pt-44 md:pb-24 bg-pryonx-dark-bg">
+        <div className="container-custom">
+          <Reveal className="max-w-3xl">
+            <p className="text-pryonx-cyan font-mono text-xs uppercase tracking-widest mb-4">
+              About
             </p>
-            <Button href={siteData.googleFormUrl} size="lg">
-              Work With Us
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Button>
-          </motion.div>
+            <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-5 font-space-grotesk tracking-tight">
+              Practical AI for real business problems
+            </h1>
+            <p className="text-gray-300 text-lg md:text-xl max-w-2xl">
+              PRYONX is a founder-led AI engineering studio. We use AI when it is the
+              right tool — and say so when it is not.
+            </p>
+          </Reveal>
         </div>
       </section>
 
 
       {/* OUR PHILOSOPHY */}
-      <section className="py-24 md:py-36 bg-pryonx-surface">
-        <div className="container-custom max-w-9xl">
+      <section className="section-pad bg-pryonx-surface">
+        <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -123,8 +104,8 @@ export function About() {
       </section>
 
       {/* OUR VALUES */}
-      <section className="py-24 md:py-36 bg-pryonx-dark-bg">
-        <div className="container-custom max-w-9xl">
+      <section className="section-pad bg-pryonx-dark-bg">
+        <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -163,8 +144,8 @@ export function About() {
       </section>
 
       {/* WHAT WE BELIEVE */}
-      <section className="py-24 md:py-36 bg-pryonx-surface">
-        <div className="container-custom max-w-9xl">
+      <section className="section-pad bg-pryonx-surface">
+        <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -175,7 +156,7 @@ export function About() {
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-6 text-center">
               What We Believe
             </h2>
-            <div className="bg-pryonx-dark-bg rounded-2xl p-8 border border-gray-800 space-y-6">
+            <div className="bg-pryonx-dark-bg rounded-2xl p-8 border border-white/10 space-y-6">
               <div className="flex items-start">
                 <div className="w-2 h-2 bg-pryonx-cyan rounded-full mt-2 mr-4 flex-shrink-0" />
                 <p className="text-gray-300">
@@ -212,8 +193,8 @@ export function About() {
       </section>
 
       {/* LEADERSHIP */}
-      <section id="leadership" className="py-20 md:py-32 bg-pryonx-dark-bg">
-        <div className="container-custom max-w-9xl">
+      <section id="leadership" className="section-pad bg-pryonx-dark-bg">
+        <div className="container-custom">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -275,7 +256,7 @@ export function About() {
       </section>
 
       {/* CTA */}
-      <section className="py-24 md:py-36 bg-gradient-to-br from-pryonx-surface to-pryonx-dark-bg">
+      <section className="section-pad bg-gradient-to-br from-pryonx-surface to-pryonx-dark-bg">
         <div className="container-custom text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

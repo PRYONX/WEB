@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Linkedin, MapPin, Quote, Sparkles } from 'lucide-react';
+import { ArrowRight, Linkedin, MapPin, Quote } from 'lucide-react';
 import { Button } from '../components/ui/Button';
-import { ParticleBackground } from '../components/ui/ParticleBackground';
+import { Reveal } from '../components/ui/Reveal';
 import { teamMembers } from '../data/team';
 import { siteData } from '../data/site-data';
 
@@ -9,34 +9,20 @@ export function Team() {
   return (
     <div className="w-full overflow-x-hidden">
       {/* HERO */}
-      <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 bg-pryonx-dark-bg overflow-hidden">
-        <ParticleBackground particleCount={45} interactive={true} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-pryonx-cyan/10 rounded-full blur-[140px] pointer-events-none" />
-
-        <div className="container-custom relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-pryonx-surface/80 border border-pryonx-cyan/40 backdrop-blur-md mb-6 text-xs font-mono text-pryonx-cyan"
-            >
-              <Sparkles size={14} className="text-pryonx-red" />
-              <span>THE PEOPLE BEHIND PRYONX</span>
-            </motion.div>
-
-            <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-6 font-space-grotesk tracking-tight">
-              Meet Our Team
+      <section className="relative pt-36 pb-16 md:pt-44 md:pb-20 bg-pryonx-dark-bg">
+        <div className="container-custom">
+          <Reveal className="max-w-3xl">
+            <p className="text-pryonx-cyan font-mono text-xs uppercase tracking-widest mb-4">
+              Team
+            </p>
+            <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-5 font-space-grotesk tracking-tight">
+              The people behind PRYONX
             </h1>
-            <p className="text-gray-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
-              Engineers and problem-solvers building practical, production-ready AI — led by an
+            <p className="text-gray-300 text-lg md:text-xl max-w-2xl">
+              Engineers building practical, production-ready AI — led by an
               AI &amp; ML developer who believes business problems come first.
             </p>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
 
@@ -45,9 +31,9 @@ export function Team() {
         <section
           key={member.id}
           id={member.id}
-          className={`py-20 md:py-28 ${memberIndex % 2 === 0 ? 'bg-pryonx-surface' : 'bg-pryonx-dark-bg'}`}
+          className={`section-pad ${memberIndex % 2 === 0 ? 'bg-pryonx-surface' : 'bg-pryonx-dark-bg'}`}
         >
-          <div className="container-custom max-w-9xl">
+          <div className="container-custom">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               {/* Photo */}
               <motion.div
@@ -137,7 +123,7 @@ export function Team() {
       ))}
 
       {/* JOIN / CTA */}
-      <section className="py-20 md:py-28 bg-gradient-to-br from-pryonx-surface to-pryonx-dark-bg">
+      <section className="section-pad bg-gradient-to-br from-pryonx-surface to-pryonx-dark-bg">
         <div className="container-custom text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}

@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, ArrowRight, Sparkles, Copy, Check } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowRight, Copy, Check } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
-import { ParticleBackground } from '../components/ui/ParticleBackground';
+import { Reveal } from '../components/ui/Reveal';
 import { siteData } from '../data/site-data';
 
 export function Contact() {
@@ -18,41 +18,26 @@ export function Contact() {
   return (
     <div className="w-full overflow-x-hidden">
       {/* HERO */}
-      <section className="relative pt-36 pb-24 md:pt-44 md:pb-36 bg-pryonx-dark-bg overflow-hidden">
-        <ParticleBackground particleCount={45} interactive={true} />
-        
-        {/* Glow ambient background */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-pryonx-cyan/10 rounded-full blur-[140px] pointer-events-none" />
-
-        <div className="container-custom relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-pryonx-surface/80 border border-pryonx-cyan/40 backdrop-blur-md mb-6 text-xs font-mono text-pryonx-cyan"
-            >
-              <Sparkles size={14} className="text-pryonx-red" />
-              <span>LET'S START THE CONVERSATION</span>
-            </motion.div>
-
-            <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-6 font-space-grotesk tracking-tight">
-              Contact Us
-            </h1>
-            <p className="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto">
-              Tell us about your business challenge. Let's explore how AI and automation can help.
+      <section className="relative pt-36 pb-20 md:pt-44 md:pb-24 bg-pryonx-dark-bg">
+        <div className="container-custom">
+          <Reveal className="max-w-3xl">
+            <p className="text-pryonx-cyan font-mono text-xs uppercase tracking-widest mb-4">
+              Contact
             </p>
-          </motion.div>
+            <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-5 font-space-grotesk tracking-tight">
+              Start a conversation
+            </h1>
+            <p className="text-gray-300 text-lg md:text-xl max-w-2xl">
+              Tell us about your business challenge — or reach us directly by
+              email or phone.
+            </p>
+          </Reveal>
         </div>
       </section>
 
       {/* CONTACT INFO */}
-      <section className="py-24 md:py-36 bg-pryonx-surface">
-        <div className="container-custom max-w-9xl">
+      <section className="section-pad bg-pryonx-surface">
+        <div className="container-custom">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Start Your Project - Google Form */}
             <motion.div
@@ -90,7 +75,7 @@ export function Contact() {
                   {siteData.contact.emails.map((mail) => (
                     <div
                       key={mail.address}
-                      className="flex items-start justify-between p-3 rounded-xl bg-pryonx-dark-bg/60 border border-gray-800/80"
+                      className="flex items-start justify-between p-3 rounded-xl bg-pryonx-dark-bg/60 border border-white/10/80"
                     >
                       <div className="flex items-start">
                         <div className="w-12 h-12 bg-pryonx-cyan/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
@@ -117,7 +102,7 @@ export function Contact() {
                   ))}
 
                   {/* Phone block */}
-                  <div className="flex items-start justify-between p-3 rounded-xl bg-pryonx-dark-bg/60 border border-gray-800/80">
+                  <div className="flex items-start justify-between p-3 rounded-xl bg-pryonx-dark-bg/60 border border-white/10/80">
                     <div className="flex items-start">
                       <div className="w-12 h-12 bg-pryonx-cyan/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
                         <Phone className="w-6 h-6 text-pryonx-cyan" />
@@ -140,7 +125,7 @@ export function Contact() {
                   </div>
 
                   {/* Location block */}
-                  <div className="flex items-start p-3 rounded-xl bg-pryonx-dark-bg/60 border border-gray-800/80">
+                  <div className="flex items-start p-3 rounded-xl bg-pryonx-dark-bg/60 border border-white/10/80">
                     <div className="w-12 h-12 bg-pryonx-cyan/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
                       <MapPin className="w-6 h-6 text-pryonx-cyan" />
                     </div>

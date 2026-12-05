@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Shield, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
+import { Reveal } from '../components/ui/Reveal';
 import { siteData } from '../data/site-data';
 
 const POLICY_SECTIONS = [
@@ -33,33 +34,25 @@ export function PrivacyPolicy() {
   return (
     <div className="w-full overflow-x-hidden">
       {/* HERO */}
-      <section className="relative pt-36 pb-16 md:pt-44 md:pb-20 bg-pryonx-dark-bg overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-pryonx-cyan/10 rounded-full blur-[140px] pointer-events-none" />
-
-        <div className="container-custom relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="max-w-3xl mx-auto text-center"
-          >
-            <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-pryonx-surface/80 border border-pryonx-cyan/40 backdrop-blur-md mb-6 text-xs font-mono text-pryonx-cyan">
-              <Shield size={14} className="text-pryonx-cyan" />
-              <span>PRYONX PRIVACY POLICY</span>
-            </div>
-            <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4 font-space-grotesk tracking-tight">
+      <section className="relative pt-36 pb-12 md:pt-44 md:pb-16 bg-pryonx-dark-bg">
+        <div className="container-custom">
+          <Reveal className="max-w-3xl">
+            <p className="text-pryonx-cyan font-mono text-xs uppercase tracking-widest mb-4">
+              Legal
+            </p>
+            <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-3 font-space-grotesk tracking-tight">
               Privacy Policy
             </h1>
             <p className="text-gray-400 text-sm font-mono">
               Effective date: 30 October 2026
             </p>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
 
       {/* POLICY CONTENT */}
       <section className="py-16 md:py-24 bg-pryonx-surface">
-        <div className="container-custom max-w-9xl">
+        <div className="container-custom">
           <div className="max-w-3xl mx-auto space-y-10">
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -91,7 +84,7 @@ export function PrivacyPolicy() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="rounded-2xl bg-pryonx-dark-bg border border-gray-800 p-6 md:p-8"
+              className="rounded-2xl bg-pryonx-dark-bg border border-white/10 p-6 md:p-8"
             >
               <h2 className="text-xl font-bold text-white mb-3">Contact us about privacy</h2>
               <p className="text-gray-400 mb-4">

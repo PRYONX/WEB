@@ -25,12 +25,12 @@ export interface BotTopic {
 export const botName = 'PRYONX Bot';
 
 export const botGreeting =
-  "Hi! I'm PRYONX Bot 👋 — I can answer quick questions about what we build, how we work, and how to start a project. Nothing you click leaves your browser — pick a topic below:";
+  "Hi — I'm PRYONX Bot. I can answer quick questions about what we build, how we work, and how to start a project. Pick a topic below:";
 
 export const botTopics: BotTopic[] = [
   {
     id: 'what-we-build',
-    label: '🛠️ What we build',
+    label: 'What we build',
     icon: Boxes,
     questions: [
       {
@@ -65,7 +65,7 @@ export const botTopics: BotTopic[] = [
   },
   {
     id: 'how-we-work',
-    label: '⚙️ How we work',
+    label: 'How we work',
     icon: Compass,
     questions: [
       {
@@ -96,7 +96,7 @@ export const botTopics: BotTopic[] = [
   },
   {
     id: 'pricing',
-    label: '💰 Pricing',
+    label: 'Pricing',
     icon: Wallet,
     questions: [
       {
@@ -123,7 +123,7 @@ export const botTopics: BotTopic[] = [
   },
   {
     id: 'who-we-are',
-    label: '👥 Who we are',
+    label: 'Who we are',
     icon: Users,
     questions: [
       {
@@ -149,7 +149,7 @@ export const botTopics: BotTopic[] = [
   },
   {
     id: 'start-a-project',
-    label: '🚀 Start a project',
+    label: 'Start a project',
     icon: Rocket,
     questions: [
       {
@@ -183,7 +183,7 @@ export const botTopics: BotTopic[] = [
   },
   {
     id: 'support',
-    label: '🛟 Support',
+    label: 'Support',
     icon: LifeBuoy,
     questions: [
       {
