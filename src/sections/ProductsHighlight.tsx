@@ -31,9 +31,9 @@ export function ProductsHighlight() {
             const Icon = iconMap[product.icon] ?? Phone;
             const bg = colorMap[product.color] ?? 'bg-pryonx-cyan';
             return (
-              <Reveal key={product.id} delay={i * 0.06}>
+              <Reveal key={product.id} delay={i * 0.06} variant="scale">
                 <Card className="h-full text-center">
-                  <div className={`w-11 h-11 ${bg} rounded-lg flex items-center justify-center mx-auto mb-4`}>
+                  <div className={`w-11 h-11 ${bg} rounded-lg flex items-center justify-center mx-auto mb-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105`}>
                     <Icon className="w-5 h-5 text-white" />
                   </div>
                   <h3 className="text-base font-bold text-white mb-1">{product.name}</h3>
@@ -43,7 +43,7 @@ export function ProductsHighlight() {
                     to={`/products#${product.id}`}
                     className="text-pryonx-cyan hover:text-white text-sm font-medium inline-flex items-center transition-colors"
                   >
-                    Learn more <ArrowRight className="ml-1 w-3.5 h-3.5" />
+                    Learn more <ArrowRight className="ml-1 w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                   </Link>
                 </Card>
               </Reveal>

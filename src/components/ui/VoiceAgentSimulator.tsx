@@ -71,7 +71,11 @@ export function VoiceAgentSimulator() {
   const navigate = useNavigate();
   const [isCalling, setIsCalling] = useState(false);
   const [callDuration, setCallDuration] = useState(0);
-  const [isMuted, setIsMuted] = useState(!isTTSSupported());
+  // Hydration-stable defaults: TTS support is only known in the browser, so
+  // resolve it after mount. Rendering it during the first render would make
+  // the prerendered markup (server: unsupported) disagree with the client.
+  const [ttsSupported, setTtsSupported] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [transcriptIndex, setTranscriptIndex] = useState(0);
   const [qaMessages, setQaMessages] = useState<{ id: number; speaker: 'You' | 'PRYONX AI'; text: string }[]>([]);
@@ -84,6 +88,12 @@ export function VoiceAgentSimulator() {
   const lastSpokenRef = useRef<number>(-1);
   const speakingIdxRef = useRef<number>(-1);
   const speakingStartRef = useRef<number>(0);
+
+  useEffect(() => {
+    const supported = isTTSSupported();
+    setTtsSupported(supported);
+    setIsMuted(!supported);
+  }, []);
 
   useEffect(() => {
     let timer: ReturnType<typeof setInterval>;
@@ -478,12 +488,12 @@ export function VoiceAgentSimulator() {
                 setIsSpeaking(false);
               }
             }}
-            disabled={!isTTSSupported()}
+            disabled={!ttsSupported}
             className={`p-3 rounded-full border transition-all ${
               isMuted
                 ? 'bg-amber-500/20 border-amber-500/50 text-amber-400'
                 : 'bg-gray-800 border-gray-700 text-gray-300 hover:text-white'
-            } ${!isTTSSupported() ? 'opacity-50 cursor-not-allowed' : ''}`}
+            } ${!ttsSupported ? 'opacity-50 cursor-not-allowed' : ''}`}
             title={isMuted ? 'Unmute — agent speaks answers' : 'Mute agent voice'}
             aria-label={isMuted ? 'Unmute agent voice' : 'Mute agent voice'}
           >

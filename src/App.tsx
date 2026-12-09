@@ -13,10 +13,12 @@ import { Team } from './pages/Team';
 import { Contact } from './pages/Contact';
 import { PrivacyPolicy } from './pages/PrivacyPolicy';
 import { NotFound } from './pages/NotFound';
-import { Pricing } from './pages/Pricing';
 import { Security } from './pages/Security';
 import { Terms } from './pages/Terms';
 import { ProductPage } from './components/ProductPage';
+import { ClientOnly } from './components/ui/ClientOnly';
+import { ScrollProgress } from './components/motion/ScrollProgress';
+import { CursorGlow } from './components/motion/CursorGlow';
 import { useParams } from 'react-router-dom';
 
 function ProductRoute() {
@@ -44,6 +46,8 @@ export function AppRoutes() {
     <>
       <ScrollToTop />
       <SeoSync />
+      <ScrollProgress />
+      <CursorGlow />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[200] focus:px-4 focus:py-2 focus:bg-pryonx-cyan focus:text-pryonx-dark-bg focus:rounded-lg focus:font-medium"
@@ -60,7 +64,6 @@ export function AppRoutes() {
             <Route path="/services" element={<Services />} />
             <Route path="/products" element={<Products />} />
             <Route path="/products/:productId" element={<ProductRoute />} />
-            <Route path="/pricing" element={<Pricing />} />
             <Route path="/security" element={<Security />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/solutions" element={<Solutions />} />
@@ -73,9 +76,11 @@ export function AppRoutes() {
           </Routes>
         </main>
         <Footer />
-        <Suspense fallback={null}>
-          <PryonxBot />
-        </Suspense>
+        <ClientOnly>
+          <Suspense fallback={null}>
+            <PryonxBot />
+          </Suspense>
+        </ClientOnly>
       </div>
     </>
   );

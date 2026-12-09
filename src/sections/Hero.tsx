@@ -1,55 +1,57 @@
-import { motion } from 'framer-motion';
+import { CSSProperties } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { siteData } from '../data/site-data';
 import { Button } from '../components/ui/Button';
 
+/** Stagger helper for the CSS-driven hero entrance. */
+const delay = (seconds: number) => ({ '--hero-delay': `${seconds}s` }) as CSSProperties;
+
 export function Hero() {
   return (
-    <section className="relative min-h-[85vh] flex items-center overflow-hidden pt-28 pb-16 px-4">
-      <div className="container-custom relative z-10">
+    <section className="relative flex min-h-[80vh] w-full items-center overflow-hidden pb-20 pt-28 sm:pt-32">
+      <div className="hero-ambient pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="hero-orb hero-orb-cyan" />
+        <div className="hero-orb hero-orb-red" />
+        <div className="hero-grid-bg" />
+        <div className="hero-vignette" />
+      </div>
+
+      <div className="container-custom relative z-10 w-full">
         <div className="max-w-3xl">
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
+          <p
+            data-hero=""
+            style={delay(0)}
             className="text-pryonx-cyan font-mono text-xs uppercase tracking-widest mb-6"
           >
             Custom AI · Automation · Products · Voice Agents
-          </motion.p>
+          </p>
 
-          <motion.h1
-            className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white mb-6 leading-[1.05] font-space-grotesk tracking-tight"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
+          <h1
+            data-hero=""
+            style={delay(0.1)}
+            className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-white mb-6 leading-[1.05] font-space-grotesk tracking-tight"
           >
             {siteData.tagline}
-          </motion.h1>
+          </h1>
 
-          <motion.p
+          <p
+            data-hero=""
+            style={delay(0.25)}
             className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl leading-relaxed"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.25 }}
           >
             PRYONX designs and builds AI systems around a specific business problem —
             automation, custom applications, voice agents, and products that run in production.
-          </motion.p>
+          </p>
 
-          <motion.div
-            className="flex flex-col sm:flex-row gap-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-          >
+          <div data-hero="" style={delay(0.4)} className="flex flex-col sm:flex-row gap-4">
             <Button href={siteData.googleFormUrl} size="lg">
               {siteData.cta.primary}
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
-            <Button href="/solutions" variant="outline" size="lg">
-              {siteData.cta.secondary}
+            <Button href={siteData.googleFormUrl} variant="outline" size="lg">
+              Get a free AI assessment
             </Button>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

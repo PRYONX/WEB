@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Linkedin, Facebook, Instagram } from 'lucide-react';
 import { siteData } from '../../data/site-data';
-import logo from '../../assets/logo.png';
+import { BrandLogo } from '../ui/BrandLogo';
 
 export function Footer() {
   return (
@@ -10,12 +10,12 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
           {/* Brand */}
           <div className="space-y-4">
-            <Link to="/" className="flex items-center space-x-2 cursor-pointer hover:opacity-90 transition-opacity">
-              <img 
-                src={logo} 
-                alt="PRYONX Logo - AI Automation | Advanced AI Solutions" 
-                className="h-12 w-12 rounded-full object-cover"
-              />
+            <Link
+              to="/"
+              aria-label="PRYONX — home"
+              className="inline-flex cursor-pointer rounded-2xl transition-opacity hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-pryonx-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-pryonx-surface"
+            >
+              <BrandLogo className="h-32 w-32 sm:h-36 sm:w-36" />
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed">
               {siteData.description}

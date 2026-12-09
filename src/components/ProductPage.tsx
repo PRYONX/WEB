@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle } from 'lucide-react';
 import { siteData } from '../data/site-data';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
+import { ProductArt } from '../components/ui/ProductArt';
 import { Reveal } from '../components/ui/Reveal';
 import { NotFound } from '../pages/NotFound';
 
@@ -10,7 +11,6 @@ export interface ProductDetail {
   os: string;
   requirements: string;
   includes: string[];
-  price: string;
 }
 
 // Real specs/pricing must come from the owner — see TODO-FOR-OWNER.md
@@ -25,7 +25,6 @@ const details: Record<string, ProductDetail> = {
       'Voice training for your business',
       'Documentation and handover',
     ],
-    price: '[NEEDS REAL DATA: one-time price]',
   },
   youdoc: {
     id: 'youdoc',
@@ -37,7 +36,6 @@ const details: Record<string, ProductDetail> = {
       'Batch processing',
       'Lifetime license — no subscription',
     ],
-    price: '[NEEDS REAL DATA: one-time price]',
   },
   'zero-cloud': {
     id: 'zero-cloud',
@@ -49,7 +47,6 @@ const details: Record<string, ProductDetail> = {
       'Standard/Pro: extraction + rule checking + analysis',
       'Lifetime license — no subscription',
     ],
-    price: '[NEEDS REAL DATA: per-tier pricing]',
   },
   'meeting-analyzer': {
     id: 'meeting-analyzer',
@@ -61,7 +58,6 @@ const details: Record<string, ProductDetail> = {
       'Person-wise attribution',
       'Export to document formats',
     ],
-    price: '[NEEDS REAL DATA: one-time price or Play Store listing]',
   },
 };
 
@@ -86,6 +82,9 @@ export function ProductPage({ productId }: { productId: string }) {
             </h1>
             <p className="text-pryonx-cyan text-lg mb-4">{product.tagline}</p>
             <p className="text-gray-300 text-lg max-w-2xl">{product.description}</p>
+            <div className="mt-8 rounded-xl overflow-hidden border border-white/10 max-w-2xl">
+              <ProductArt variant={productId === 'ai-call-agent' ? 'call' : productId === 'youdoc' ? 'doc' : productId === 'zero-cloud' ? 'cloud' : 'meet'} />
+            </div>
           </Reveal>
         </div>
       </section>
@@ -119,10 +118,6 @@ export function ProductPage({ productId }: { productId: string }) {
                   <div>
                     <dt className="text-gray-500 font-mono text-xs uppercase tracking-wider mb-1">Requirements</dt>
                     <dd className="text-gray-200">{detail.requirements}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-gray-500 font-mono text-xs uppercase tracking-wider mb-1">Purchase</dt>
-                    <dd className="text-gray-200">{detail.price} — one-time, no subscription</dd>
                   </div>
                 </dl>
                 <div className="mt-8 pt-6 border-t border-white/10">

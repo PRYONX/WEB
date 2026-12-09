@@ -5,7 +5,7 @@ import { Menu, X } from 'lucide-react';
 
 import { siteData } from '../../data/site-data';
 import { Button } from '../ui/Button';
-import logo from '../../assets/logo.png';
+import { BrandLogo } from '../ui/BrandLogo';
 
 export function Navigation() {
 
@@ -35,38 +35,34 @@ export function Navigation() {
   }, [isOpen]);
 
   const navStyles = isScrolled
-    ? 'bg-pryonx-dark-bg/95 backdrop-blur-lg shadow-xl shadow-black/40 border-b border-gray-800/80 py-3'
-    : 'bg-pryonx-dark-bg/70 backdrop-blur-md py-4 md:py-5 border-b border-transparent';
+    ? 'bg-pryonx-dark-bg/95 backdrop-blur-lg shadow-xl shadow-black/40 border-b border-gray-800/80 py-1.5'
+    : 'bg-pryonx-dark-bg/70 backdrop-blur-md py-2 md:py-2.5 border-b border-transparent';
 
   return (
-    <motion.nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${navStyles}`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5, ease: 'easeOut' }}
+    <nav
+      className={`nav-enter fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${navStyles}`}
     >
       <div className="container-custom">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2 group cursor-pointer flex-shrink-0">
-            <motion.img 
-              src={logo} 
-              alt="PRYONX Logo - AI Automation | Advanced AI Solutions" 
-              className="h-10 w-10 md:h-12 md:w-12 rounded-full object-cover transition-transform duration-300 group-hover:scale-105 filter group-hover:drop-shadow-[0_0_12px_rgba(0,180,216,0.6)]"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.98 }}
-            />
+          <Link
+            to="/"
+            aria-label="PRYONX — home"
+            className="flex flex-shrink-0 items-center rounded-2xl transition-transform duration-300 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-pryonx-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-pryonx-dark-bg"
+          >
+            <BrandLogo className="h-14 w-14 md:h-20 md:w-20" />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-5 lg:space-x-8">
+          <div className="hidden xl:flex items-center space-x-5">
             {siteData.navigation.map((item) => {
               const isActive = location.pathname === item.href;
               return (
                 <Link
                   key={item.name}
                   to={item.href}
-                  className={`relative text-xs lg:text-sm font-medium transition-colors duration-200 py-1 flex-shrink-0 ${
+                  data-active={isActive}
+                  className={`nav-link relative text-xs lg:text-sm font-medium transition-colors duration-200 py-1 flex-shrink-0 ${
                     isActive ? 'text-white font-semibold' : 'text-gray-300 hover:text-white'
                   }`}
                 >
@@ -96,7 +92,7 @@ export function Navigation() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-gray-300 hover:text-white focus:outline-none"
+            className="xl:hidden p-2 text-gray-300 hover:text-white focus:outline-none"
             aria-label="Toggle menu"
             aria-expanded={isOpen}
           >
@@ -113,7 +109,7 @@ export function Navigation() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="md:hidden bg-pryonx-surface/95 backdrop-blur-xl border-t border-gray-800 shadow-2xl"
+            className="xl:hidden bg-pryonx-surface/95 backdrop-blur-xl border-t border-gray-800 shadow-2xl"
           >
             <div className="container-custom py-6 space-y-4">
               {siteData.navigation.map((item, index) => {
@@ -145,7 +141,7 @@ export function Navigation() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </nav>
   );
 }
 

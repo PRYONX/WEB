@@ -1,7 +1,9 @@
-import { ArrowRight, Phone, FileText, Search, Mic, CheckCircle, LucideIcon } from 'lucide-react';
+import { ArrowRight, Phone, FileText, Search, Mic, CheckCircle } from 'lucide-react';
 import { siteData } from '../data/site-data';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
+import { ProductArt } from '../components/ui/ProductArt';
+import type { LucideIcon } from 'lucide-react';
 import { Reveal } from '../components/ui/Reveal';
 
 const iconMap: Record<string, LucideIcon> = {
@@ -47,9 +49,15 @@ export function Products() {
               const Icon = iconMap[product.icon] || Phone;
               const colors = colorMap[product.color] || colorMap['pryonx-cyan'];
 
+              const artMap: Record<string, 'call' | 'doc' | 'cloud' | 'meet'> = {
+                'ai-call-agent': 'call', youdoc: 'doc', 'zero-cloud': 'cloud', 'meeting-analyzer': 'meet',
+              };
               return (
                 <Reveal key={product.id} delay={index * 0.06} className="h-full">
                   <Card featured={product.id === 'ai-call-agent'} className="h-full" id={product.id}>
+                    <div className="rounded-lg overflow-hidden mb-4 -mx-6 -mt-6">
+                      <ProductArt variant={artMap[product.id] ?? 'doc'} />
+                    </div>
                     <div className="flex items-start justify-between mb-4">
                       <div className={`w-12 h-12 ${colors.bg} rounded-xl flex items-center justify-center`}>
                         <Icon className="w-6 h-6 text-white" />
@@ -72,8 +80,8 @@ export function Products() {
                       ))}
                     </div>
 
-                    <Button href="/contact" variant="outline" size="sm" className="w-full">
-                      Enquire about {product.name}
+                    <Button href={`/products/${product.id}`} variant="outline" size="sm" className="w-full">
+                      Learn more
                       <ArrowRight className="ml-2 w-4 h-4" />
                     </Button>
                   </Card>

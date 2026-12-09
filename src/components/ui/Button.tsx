@@ -21,7 +21,7 @@ export function Button({
   className = '',
   type = 'button',
 }: ButtonProps) {
-  const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-pryonx-cyan focus:ring-offset-2 focus:ring-offset-pryonx-dark-bg rounded-lg relative overflow-hidden group shadow-md';
+  const baseStyles = 'btn-motion inline-flex items-center justify-center font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-pryonx-cyan focus:ring-offset-2 focus:ring-offset-pryonx-dark-bg rounded-lg relative overflow-hidden group shadow-md';
   
   const variantStyles = {
     primary: 'bg-pryonx-red text-white hover:bg-red-500 shadow-pryonx-red/25 hover:shadow-lg hover:shadow-pryonx-red/40',

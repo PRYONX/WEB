@@ -34,6 +34,327 @@
   }
 }
 
+/* Scroll reveals are CSS-driven so prerendered content is never hidden from
+   no-JS clients and hydrated markup always matches the server. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 500ms ease-out,
+    transform 500ms ease-out;
+}
+
+.js [data-reveal-variant='fade'] {
+  transform: none;
+}
+
+.js [data-reveal-variant='scale'] {
+  transform: translateY(10px) scale(0.98);
+}
+
+.js [data-reveal][data-revealed='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Every card lifts a little; linked cards additionally tilt in 3D and catch
+   a cursor glare. Cards wrapping forms stay still because they have no link. */
+.card-motion {
+  transform: translateY(var(--card-lift, 0px));
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms ease-out,
+    box-shadow 300ms ease-out;
+}
+
+.card-motion:hover {
+  --card-lift: -3px;
+}
+
+.card-motion:has(a) {
+  transform:
+    perspective(900px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(var(--card-lift, 0px));
+  transform-style: preserve-3d;
+}
+
+.card-motion:has(a):hover {
+  --card-lift: -4px;
+}
+
+.card-motion:has(a)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    320px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(0, 180, 216, 0.13),
+    transparent 65%
+  );
+  transition: opacity 300ms ease-out;
+}
+
+.card-motion:has(a):hover::before {
+  opacity: 1;
+}
+
+.card-motion > svg {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-motion:hover > svg {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.card-motion:has(a):hover > svg {
+  transform: translateY(-3px) scale(1.06) translateZ(14px);
+}
+
+/* Above-the-fold entrances are CSS-driven so prerendered content is visible
+   without JavaScript; the `.js` class is added in index.html before paint. */
+.js [data-hero] {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: hero-rise 700ms ease-out both;
+  animation-delay: var(--hero-delay, 0s);
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.js .nav-enter {
+  animation: nav-drop 500ms ease-out both;
+}
+
+@keyframes nav-drop {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Trailing arrow inside buttons nudges on hover. */
+.btn-motion > span:first-child > svg:last-child {
+  transition: transform 200ms ease-out;
+}
+
+.btn-motion:hover > span:first-child > svg:last-child {
+  transform: translateX(2px);
+}
+
+/* Desktop nav underline, drawn left to right on hover. */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: linear-gradient(90deg, #00b4d8, rgba(0, 180, 216, 0.2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease-out;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-link[data-active='true']::after {
+  display: none;
+}
+
+/* ---------- Hero ambient ---------- */
+.hero-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.45;
+  will-change: transform;
+}
+
+.hero-orb-cyan {
+  width: 34rem;
+  height: 34rem;
+  top: -14rem;
+  right: -10rem;
+  background: radial-gradient(circle, rgba(0, 180, 216, 0.5), transparent 68%);
+  animation: orb-drift 18s ease-in-out infinite alternate;
+}
+
+.hero-orb-red {
+  width: 28rem;
+  height: 28rem;
+  bottom: -14rem;
+  left: -10rem;
+  background: radial-gradient(circle, rgba(230, 57, 70, 0.35), transparent 70%);
+  animation: orb-drift 22s ease-in-out infinite alternate-reverse;
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 45%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 60% 45%, #000 10%, transparent 75%);
+}
+
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 55%, #050a14 100%);
+}
+
+@keyframes orb-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-3rem, 2rem, 0) scale(1.08);
+  }
+}
+
+/* ---------- Global motion accents ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, #00b4d8, #e63946);
+  pointer-events: none;
+}
+
+.cursor-glow {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms ease-out;
+  background: radial-gradient(
+    560px circle at var(--glow-x, 50%) var(--glow-y, 30%),
+    rgba(0, 180, 216, 0.07),
+    transparent 62%
+  );
+}
+
+/* ---------- Capabilities marquee ---------- */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card-motion,
+  .card-motion:hover,
+  .card-motion:has(a),
+  .card-motion:has(a):hover,
+  .card-motion:hover > svg,
+  .card-motion:has(a):hover > svg,
+  .btn-motion:hover > span:first-child > svg:last-child {
+    transform: none;
+  }
+
+  .card-motion:has(a)::before {
+    display: none;
+  }
+
+  .js [data-hero],
+  .js .nav-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-orb {
+    animation: none;
+  }
+
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    animation: none;
+    width: auto;
+  }
+
+  .marquee-track > [aria-hidden='true'] {
+    display: none;
+  }
+
+  .marquee-track ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 2rem;
+    padding-right: 0;
+  }
+
+  .marquee-track li {
+    white-space: normal;
+  }
+
+  .cursor-glow {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Consistent section rhythm: 80px mobile / 112px desktop */
 .section-pad {
   @apply py-20 md:py-28;
@@ -42,11 +363,11 @@
 /* One border treatment, one hover treatment */
 .card-surface {
   @apply bg-pryonx-surface border border-white/10 rounded-xl;
-  @apply transition-colors duration-200;
+  @apply transition-[border-color,box-shadow] duration-200;
 }
 
 .card-surface-hover {
-  @apply hover:border-pryonx-cyan/40;
+  @apply hover:border-pryonx-cyan/40 hover:shadow-lg hover:shadow-pryonx-cyan/5;
 }
 
 /* Focus visible for keyboard navigation */

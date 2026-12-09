@@ -28,6 +28,30 @@ export const pageSeo: Record<string, PageSeo> = {
       'Explore PRYONX products: on-premises AI Call Agent, offline YouDoc document converter, Zero Cloud document extractor, and Meeting Analyzer Android app.',
     path: '/products',
   },
+  '/products/ai-call-agent': {
+    title: 'AI Call Agent | On-Premises Voice AI - PRYONX',
+    description:
+      'PRYONX AI Call Agent runs on your own server — on-premises voice AI for inbound and outbound calls. No cloud dependency, no external APIs.',
+    path: '/products/ai-call-agent',
+  },
+  '/products/youdoc': {
+    title: 'YouDoc | Offline PDF & Office Document Converter - PRYONX',
+    description:
+      'YouDoc converts PDF and Office documents entirely offline on your machine. Batch processing, no upload, no subscription — your files never leave your computer.',
+    path: '/products/youdoc',
+  },
+  '/products/zero-cloud': {
+    title: 'Zero Cloud | Offline Document Extractor - PRYONX',
+    description:
+      'Zero Cloud extracts, checks, and analyzes documents locally on Windows. Lite, Standard, and Pro tiers — zero cloud calls, zero data leakage.',
+    path: '/products/zero-cloud',
+  },
+  '/products/meeting-analyzer': {
+    title: 'Meeting Analyzer | Offline Meeting Notes for Android - PRYONX',
+    description:
+      'Meeting Analyzer records meetings on Android and generates notes with person-wise attribution — fully on-device, no cloud upload of your conversations.',
+    path: '/products/meeting-analyzer',
+  },
   '/solutions': {
     title: 'AI Solutions | Customer Support, Document Processing, Chatbots & More - PRYONX',
     description:
@@ -57,12 +81,6 @@ export const pageSeo: Record<string, PageSeo> = {
     description:
       'Talk to PRYONX about your AI project. Reach us by email or phone and share your business problem - we will design the AI solution around it.',
     path: '/contact',
-  },
-  '/pricing': {
-    title: 'Pricing | One-Time Purchase, No Subscription - PRYONX',
-    description:
-      'PRYONX products are licensed once and run on your own machines — no subscription, no cloud bill. See pricing for AI Call Agent, YouDoc, Zero Cloud, and Meeting Analyzer.',
-    path: '/pricing',
   },
   '/security': {
     title: 'Security | Your Data Stays on Your Machine - PRYONX',

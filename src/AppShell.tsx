@@ -1,11 +1,14 @@
 import { BrowserRouter as Router } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { AppRoutes } from './App';
 
 function App() {
   return (
-    <Router>
-      <AppRoutes />
-    </Router>
+    <MotionConfig reducedMotion="user">
+      <Router>
+        <AppRoutes />
+      </Router>
+    </MotionConfig>
   );
 }
 

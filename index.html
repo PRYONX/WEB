@@ -10,6 +10,35 @@
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#050A14" />
 
+    <!-- Arm scroll reveals before first paint, but never hide content from
+         clients without JavaScript. A late fallback shows above-the-fold
+         content if hydration fails. -->
+    <script>
+      document.documentElement.classList.add('js');
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          document.querySelectorAll('[data-reveal]').forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight && r.bottom > 0) {
+              el.setAttribute('data-revealed', 'true');
+            }
+          });
+        }, 2500);
+      });
+    </script>
+    <noscript>
+      <style>
+        [style*='opacity:0'],
+        [style*='opacity: 0'] {
+          opacity: 1 !important;
+        }
+        [style*='translateY'],
+        [style*='translateX'] {
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
 

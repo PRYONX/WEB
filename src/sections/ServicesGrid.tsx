@@ -45,7 +45,7 @@ export function ServicesGrid() {
                     to={`/services#${service.id}`}
                     className="text-pryonx-cyan hover:text-white text-sm font-medium inline-flex items-center transition-colors"
                   >
-                    Details <ArrowRight className="ml-1 w-3.5 h-3.5" />
+                    Details <ArrowRight className="ml-1 w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                   </Link>
                 </Card>
               </Reveal>
