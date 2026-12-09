@@ -5,27 +5,17 @@ import { AppRoutes } from './App';
 import { SplashScreen } from './components/layout/SplashScreen';
 import { ClientOnly } from './components/ui/ClientOnly';
 
-function SplashGate({ onDone }: { onDone: () => void }) {
-  // Show splash only once per browsing session so repeat visitors get
-  // straight to content; crawlers/SSR never render it (ClientOnly).
-  const [seen] = useState(() => {
-    try {
-      return sessionStorage.getItem('pryonx-splash-seen') === 'true';
-    } catch {
-      return true;
-    }
-  });
-  return seen ? null : <SplashScreen onComplete={onDone} />;
-}
-
 function App() {
   const [splashDone, setSplashDone] = useState(false);
 
   return (
     <MotionConfig reducedMotion="user">
       <Router>
+        {/* Plays on every full page load; client-side route changes don't
+            remount App, so navigating between pages never retriggers it.
+            ClientOnly keeps it out of prerendered HTML for crawlers. */}
         <ClientOnly>
-          {!splashDone && <SplashGate onDone={() => setSplashDone(true)} />}
+          {!splashDone && <SplashScreen onComplete={() => setSplashDone(true)} />}
         </ClientOnly>
         <AppRoutes />
       </Router>
